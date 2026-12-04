@@ -73,25 +73,86 @@ Ryazhenka is a Nintendo Switch custom-firmware ecosystem built around Atmosphere
 
 ## Состав экосистемы
 
+<!-- Таблица генерируется: scripts/ecosystem.json -> python3 scripts/ecosystem.py update-readme. Руками не править. -->
+<!--ECOSYSTEM-->
+### CFW и загрузчик
+
 | Проект | Назначение | Репозиторий |
 |---|---|---|
-| **Ryazhenka** | Основная сборка CFW и официальные релизы | [Ryzhenka](https://github.com/Dimasick-git/Ryzhenka) |
-| **Ryazhahand-Overlay** | Оверлей Tesla, управление пакетами и настройками | [Ryazhahand-Overlay](https://github.com/Dimasick-git/Ryazhahand-Overlay) |
-| **Ryazha Status Monitor** | FPS, частоты, температура, заряд и телеметрия | [Ryazha-Status-Monitor](https://github.com/Dimasick-git/Ryazha-Status-Monitor) |
-| **Ryazha-clk** | Профили CPU, GPU, памяти, дисплея и VRR | [Sys-clk](https://github.com/Dimasick-git/Sys-clk) |
-| **RyazhaAI** | Ассистент по CFW, homebrew и диагностике | [RyazhaAI](https://github.com/Dimasick-git/RyazhaAI) |
-| **Atmosphere-RYZ** | Связанный с Ryazhenka вариант Atmosphere | [Atmosphere-RYZ](https://github.com/Dimasick-git/Atmosphere-RYZ) |
-| **RyazhaTune** | Музыкальный и вспомогательный проект | [RyazhaTune](https://github.com/Dimasick-git/RyazhaTune) |
-| **AIO-Switch-Updater** | Обновление компонентов прямо на консоли | [AIO-Switch-Updater](https://github.com/Dimasick-git/AIO-Switch-Updater) |
-| **Mission Control** | Поддержка Bluetooth-контроллеров | [Mission-Control](https://github.com/Dimasick-git/Mission-Control) |
-| **Fizeau** | Управление цветом и гаммой дисплея | [Fizeau](https://github.com/Dimasick-git/Fizeau) |
-| **FPSLocker** | Управление частотой кадров в совместимых играх | [FPSLocker](https://github.com/Dimasick-git/FPSLocker) |
-| **ReverseNX-RT** | Переключение docked/handheld-режимов | [ReverseNX-RT](https://github.com/Dimasick-git/ReverseNX-RT) |
-| **SwitchWave** | Медиа- и аудиопроект для Switch | [SwitchWave](https://github.com/Dimasick-git/SwitchWave) |
-| **EdiZon** | Инструменты сохранений и читов | [EdiZon](https://github.com/Dimasick-git/EdiZon) |
-| **ovlSysmodules** | Управление системными модулями через оверлей | [ovlSysmodules](https://github.com/Dimasick-git/ovlSysmodules) |
-| **PPSSPP** | Сборка PSP-эмулятора для HOS 21 | [PPSSPP](https://github.com/Dimasick-git/PPSSPP) |
-| **Minecraft Online for Switch** | Связанный с Minecraft проект для Switch | [Minecraft-Online-for-switch](https://github.com/Dimasick-git/Minecraft-Online-for-switch) |
+| **Ryazhenka** | Основная сборка CFW, сайт и релизы; здесь же реестр и счётчик загрузок всей экосистемы | [Ryzhenka](https://github.com/Dimasick-git/Ryzhenka) |
+| **Atmosphere-RYZ** | Ryazhenka 8.1.0 на Atmosphère 1.12.0 (HOS 23.0.0): свой сплэш и строка версии | [Atmosphere-RYZ](https://github.com/Dimasick-git/Atmosphere-RYZ) |
+| **hekate** | Форк загрузчика hekate с автоснятием ключей и exosphere с карты; основа Metis | [Hekate](https://github.com/Dimasick-git/Hekate) |
+| **Metis** | hekate/Nyx с подбором вольтажей ЦПУ до загрузки HOS; результат забирает Ryazha-clk | закрытый |
+
+### Частоты и производительность
+
+| Проект | Назначение | Репозиторий |
+|---|---|---|
+| **Ryazha-clk** | Разгон и андервольт ЦПУ, ГПУ и ОЗУ (Марико и Эриста): релизы, руководство и заметки к выпускам | [Sys-clk](https://github.com/Dimasick-git/Sys-clk) |
+| **Ryazha-clk (исходник)** | Кип-лоадер, демон и оверлей Ryazha-clk; выпуски — в Sys-clk | закрытый |
+| **FSR-NX** | Ядро SaltyNX с AMD FSR 1, генерацией кадров и родным рендером игр; ручки — в оверлее Ryazha-clk | закрытый |
+
+### Оверлеи и библиотека
+
+| Проект | Назначение | Репозиторий |
+|---|---|---|
+| **Ryzhand Overlay** | Меню Ryzhand: запуск оверлеев, пакеты, темы и настройки, размытие на видеочипе (deko3d) | [Ryazhahand-Overlay](https://github.com/Dimasick-git/Ryazhahand-Overlay) |
+| **libryazhahand-deko** | Библиотека оверлеев: libtesla, libryazha и libglass — живое стекло под меню (deko3d) | [libryazhahand-deko](https://github.com/Dimasick-git/libryazhahand-deko) |
+| **nx-ovlloader** | Загрузчик оверлеев: стартует с консолью и по комбо поднимает меню Ryzhand | [nx-ovlloader](https://github.com/Dimasick-git/nx-ovlloader) |
+| **sys-quick** | Замена системного быстрого меню (overlayDisp) в стиле Ryzhand | закрытый |
+| **Ryazha Status Monitor** | Частоты, нагрузка, температуры и FPS: полный режим, Mini, Micro и график FPS | [Ryazha-Status-Monitor](https://github.com/Dimasick-git/Ryazha-Status-Monitor) |
+| **FPSLocker** | Ограничение FPS и патчи частоты кадров в играх (плагин SaltyNX) | [FPSLocker](https://github.com/Dimasick-git/FPSLocker) |
+| **Fizeau** | Цветокоррекция экрана: модуль и оверлей настроек | [Fizeau](https://github.com/Dimasick-git/Fizeau) |
+| **EdiZon** | Читы Atmosphère, температуры, частоты и сеть | [EdiZon](https://github.com/Dimasick-git/EdiZon) |
+| **ovlSysmodules** | Список установленных модулей: включить, выключить, запустить | [ovlSysmodules](https://github.com/Dimasick-git/ovlSysmodules) |
+| **ReverseNX-RT** | Режим портатив/док и разрешение игры на лету (через SaltyNX) | [ReverseNX-RT](https://github.com/Dimasick-git/ReverseNX-RT) |
+| **RyazhTune** | Фоновая музыка в играх и меню: модуль sys-tune и оверлей управления | [RyazhaTune](https://github.com/Dimasick-git/RyazhaTune) |
+
+### Системные модули
+
+| Проект | Назначение | Репозиторий |
+|---|---|---|
+| **Mission Control** | Bluetooth-контроллеры других консолей; сон в режиме полёта | [Mission-Control](https://github.com/Dimasick-git/Mission-Control) |
+| **Switch Lite Rumble** | Вибрация игр на Switch Lite: HD Rumble тоном 225 Гц через динамики консоли | [Switch-lite-Rumble](https://github.com/Dimasick-git/Switch-lite-Rumble) |
+
+### Приложения
+
+| Проект | Назначение | Репозиторий |
+|---|---|---|
+| **SwitchWave** | Аппаратный медиаплеер на mpv и FFmpeg с русской локализацией | [SwitchWave](https://github.com/Dimasick-git/SwitchWave) |
+| **PPSSPP** | Эмулятор PSP, пересобранный под HOS 21 | [PPSSPP](https://github.com/Dimasick-git/PPSSPP) |
+| **Minecraft Shader Studio** | Сборка и проверка шейдеров Minecraft (Vulkan material.bin) для Switch | [Minecraft-Shader-Studio-for-Switch](https://github.com/Dimasick-git/Minecraft-Shader-Studio-for-Switch) |
+
+### Порты игр
+
+| Проект | Назначение | Репозиторий |
+|---|---|---|
+| **ULTRAKILL NX** | Неофициальный порт ULTRAKILL: гироскоп, FSR1, звук и видео | [ULTRAKILL-NX](https://github.com/Dimasick-git/ULTRAKILL-NX) |
+| **Lucid Blocks NX** | Неофициальный порт Lucid Blocks (Godot) | [LUCID-BLOCKS-NX](https://github.com/Dimasick-git/LUCID-BLOCKS-NX) |
+| **Vintage Story NX** | Опытный слой совместимости Vintage Story для Switch | закрытый |
+| **Vintage Story Android** | Неофициальный порт Vintage Story на Android ARM64 | [Vintage-Story-Android](https://github.com/Dimasick-git/Vintage-Story-Android) |
+
+### Утилиты и сообщество
+
+| Проект | Назначение | Репозиторий |
+|---|---|---|
+| **Ryazhenka Updater** | Обновление пакета Ряженки прямо на консоли (русский AIO Switch Updater) | [AIO-Switch-Updater](https://github.com/Dimasick-git/AIO-Switch-Updater) |
+| **Ryazhenkabestcfw Tuner** | Пакет настроек и обслуживания для Atmosphère и меню Ryzhand | [Ryazhenkabestcfw-Tuner](https://github.com/Dimasick-git/Ryazhenkabestcfw-Tuner) |
+| **Ryazhenka-resore** | Зеркало ресурсов Ultra-NX/Ultra-Resources для тюнера, синк каждые 6 ч | [Ryazhenka-resore](https://github.com/Dimasick-git/Ryazhenka-resore) |
+| **RyazhaAI** | Ассистент по CFW и homebrew на 12+ AI API | [RyazhaAI](https://github.com/Dimasick-git/RyazhaAI) |
+| **Ryazhenka Bot** | Telegram-бот сообщества: поиск гайдов, автосинк YouTube и GitHub | [Ryazhenka_Bot](https://github.com/Dimasick-git/Ryazhenka_Bot) |
+| **Ryazha-cheker** | Монитор репозиториев: коммиты, релизы, PR и прогоны — в Telegram | [Ryazha-cheker](https://github.com/Dimasick-git/Ryazha-cheker) |
+| **Ryazha Repo Monitor** | Отчёт по проектам: релизы и скачивания каждые 6 ч | закрытый |
+
+### Исследования
+
+| Проект | Назначение | Репозиторий |
+|---|---|---|
+| **OLED refresh rate** | Что держит панель OLED выше ~64 Гц: замеры DSI | [switch-oled-refresh-rate](https://github.com/Dimasick-git/switch-oled-refresh-rate) |
+| **OLED panel lvl3** | Снятие третьего уровня защиты регистров панели OLED (AMS699VC01) и карта её команд | [switch-oled-panel-lvl3](https://github.com/Dimasick-git/switch-oled-panel-lvl3) |
+| **TRM library** | Технические руководства Tegra X1 и Switch | закрытый |
+| **qlaunch-ext-lab** | Опытная открытая реализация меню HOME (qlaunch) | закрытый |
+<!--/ECOSYSTEM-->
 
 Полный технический список репозиториев, используемый счётчиком загрузок, находится в [`scripts/repos.txt`](scripts/repos.txt).
 

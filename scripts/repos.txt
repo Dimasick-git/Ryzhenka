@@ -1,22 +1,28 @@
 # Список репозиториев, которые учитываются в суммарных загрузках.
 # Одна запись — одно имя репозитория. Строки, начинающиеся с #, игнорируются.
 # Репозитории без релизов и боты не включаются.
+# Генерируется из scripts/ecosystem.json: python3 scripts/ecosystem.py update-readme
 
-Ryazhenka
-RyazhaAI
+Ryzhenka
 Atmosphere-RYZ
-Ryazhahand-Overlay
+Hekate
 Sys-clk
-Ryazhenkabestcfw-Tuner
-RyazhaTune
-AIO-Switch-Updater
-Mission-Control
+Ryazhahand-Overlay
 Ryazha-Status-Monitor
-Minecraft-Online-for-switch
-Fizeau
-SwitchWave
-ReverseNX-RT
 FPSLocker
+Fizeau
 EdiZon
 ovlSysmodules
+ReverseNX-RT
+RyazhaTune
+Mission-Control
+Switch-lite-Rumble
+SwitchWave
 PPSSPP
+Minecraft-Shader-Studio-for-Switch
+ULTRAKILL-NX
+LUCID-BLOCKS-NX
+Vintage-Story-Android
+AIO-Switch-Updater
+Ryazhenkabestcfw-Tuner
+RyazhaAI

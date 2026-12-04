@@ -29,7 +29,7 @@ assert "Atmosphere-RYZ" in repo_names
 
 workflow = (root / ".github/workflows/update-downloads.yml").read_text(encoding="utf-8")
 assert 'git config user.name "Dimasick-git"' in workflow
-assert 'git config user.email "dimaorynchukk@gmail.com"' in workflow
+assert 'git config user.email "Dimasick-git@users.noreply.github.com"' in workflow
 assert not (root / ".github/workflows/pages.yml").exists(), "duplicate Pages workflow remains"
 
 print("smoke tests: passed")
