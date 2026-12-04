@@ -23,7 +23,7 @@ REGISTRY = os.path.join(HERE, "ecosystem.json")
 OWNER_URL = "https://github.com/Dimasick-git/"
 HUB = "Ryzhenka"
 HUB_URL = OWNER_URL + HUB
-HUB_ANCHOR = HUB_URL + "#-экосистема"  # якорь заголовка «## 🧭 Экосистема» в README хаба
+HUB_ANCHOR = HUB_URL + "#экосистема"  # якорь заголовка «## Экосистема» в README хаба
 TG_URL = "https://t.me/Ryazhenkacfw"
 RUST, FOREST = "c55a2b", "3e6b48"  # цвета плаката-логотипа: ржавое солнце и лес
 HUB_STYLE = "fill:#e8d9b5,stroke:#c55a2b,stroke-width:3px,color:#3b2a1a"
@@ -113,7 +113,7 @@ def topics_for(reg, name):
 # ── оформление ─────────────────────────────────────────────────────────────────────────────────────────
 
 def _head(group):
-    return f"{group['emoji']} {group['title']}" if group.get("emoji") else group["title"]
+    return group["title"]
 
 
 def _url(name):
@@ -159,7 +159,7 @@ def _nid(name):
 def render_graph(reg):
     """Карта связей: стрелка от того, что используют, к тому, кто использует. Без связей — только в таблице.
 
-    Без рамок групп: с ними раскладка тянет стрелки через всю схему. Группа видна по цвету и эмодзи узла.
+    Без рамок групп: с ними раскладка тянет стрелки через всю схему. Группа видна по цвету узла.
     """
     groups = _groups(reg)
     pub = {r["name"] for r in public(reg)}
@@ -171,10 +171,9 @@ def render_graph(reg):
             continue
         g = groups[r["group"]]
         if r["name"] == HUB:
-            lines.append(f'  {_nid(r["name"])}(["🥛 {r["title"]}"]):::hub')
+            lines.append(f'  {_nid(r["name"])}(["{r["title"]}"]):::hub')
         else:
-            label = f"{g['emoji']} {r['title']}" if g.get("emoji") else r["title"]
-            lines.append(f'  {_nid(r["name"])}["{label}"]:::g_{g["id"]}')
+            lines.append(f'  {_nid(r["name"])}["{r["title"]}"]:::g_{g["id"]}')
     lines += [f"  {_nid(a)} --> {_nid(b)}" for a, b in edges]
     lines += [f"  classDef g_{g['id']} {g['style']}" for g in reg["groups"] if g.get("style")]
     lines.append(f"  classDef hub {HUB_STYLE}")
@@ -184,7 +183,7 @@ def render_graph(reg):
 
 def render_mindmap(reg):
     """Вся экосистема одним взглядом: хаб в центре, вокруг группы с проектами."""
-    lines = ["```mermaid", "mindmap", "  root((🥛 Ryazhenka))"]
+    lines = ["```mermaid", "mindmap", "  root((Ryazhenka))"]
     for g in reg["groups"]:
         rows = [r for r in public(reg) if r["group"] == g["id"] and r["name"] != HUB]
         if not rows:
@@ -204,7 +203,7 @@ def render_repo_block(reg, name):
     """Общий блок для README любого публичного репо: только Markdown (markdownlint MD033), закрытых нет."""
     r = _repos(reg)[name]
     pub = {p["name"] for p in public(reg)}
-    lines = ["## 🥛 Экосистема Ryazhenka", "",
+    lines = ["## Экосистема Ryazhenka", "",
              _badge("Ryazhenka", "CFW", RUST, "nintendoswitch", HUB_URL),
              _badge("экосистема", "все проекты", FOREST, "github", HUB_ANCHOR),
              _badge("Telegram", "сообщество", "2CA5E0", "telegram", TG_URL),

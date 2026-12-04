@@ -77,9 +77,9 @@ class Private(unittest.TestCase):
 
 
 class Table(unittest.TestCase):
-    def test_table_group_order_and_emoji(self):
+    def test_table_group_order_without_emoji(self):
         heads = re.findall(r"^### (.+)$", eco.render_table(FIX), re.M)
-        self.assertEqual(heads, ["🧩 Группа А", "Группа Б"])
+        self.assertEqual(heads, ["Группа А", "Группа Б"])
 
     def test_version_badges(self):
         table = eco.render_table(FIX)
@@ -101,13 +101,16 @@ class Graph(unittest.TestCase):
         g = eco.render_graph(eco.load_registry(REAL))
         self.assertIn("Ryzhenka", g)
         self.assertIn("libryazhahand_deko --> Ryazhahand_Overlay", g)
-        self.assertNotIn("subgraph", g)  # рамки групп путают раскладку; группа видна по цвету и эмодзи
+        self.assertNotIn("subgraph", g)  # рамки групп путают раскладку; группа видна по цвету
         self.assertIn(":::hub", g)
+        self.assertNotIn("🥛", g)
+        self.assertNotRegex(g, r"[\U0001F300-\U0001FAFF]")
 
     def test_mindmap(self):
         m = eco.render_mindmap(FIX)
         self.assertTrue(m.startswith("```mermaid\nmindmap\n") and m.endswith("\n```"))
-        self.assertIn("🧩 Группа А", m)
+        self.assertIn("Группа А", m)
+        self.assertNotRegex(m, r"[\U0001F300-\U0001FAFF]")
         self.assertIn("Droid", m)
         self.assertNotIn("Secret", m)
         self.assertNotIn("Пустая", m)
@@ -175,7 +178,7 @@ class Cli(unittest.TestCase):
             sys.stdout = old
             console.detach()  # иначе обёртка закроет buf
         self.assertEqual(code, 0)
-        self.assertIn("🥛 Экосистема Ryazhenka", buf.getvalue().decode("utf-8"))
+        self.assertIn("## Экосистема Ryazhenka", buf.getvalue().decode("utf-8"))
 
 
 class Topics(unittest.TestCase):

@@ -1,13 +1,13 @@
 {
   "groups": [
-    {"id": "cfw", "title": "CFW и загрузчик", "topics": ["atmosphere", "custom-firmware"], "emoji": "🚀", "style": "fill:#c55a2b,stroke:#8f3d1b,color:#fff"},
-    {"id": "clk", "title": "Частоты и производительность", "topics": ["overclocking"], "emoji": "⚡", "style": "fill:#a63d2f,stroke:#752a20,color:#fff"},
-    {"id": "overlays", "title": "Оверлеи и библиотека", "topics": ["tesla-overlay"], "emoji": "🧩", "style": "fill:#3e6b48,stroke:#2a4a31,color:#fff"},
-    {"id": "sysmodules", "title": "Системные модули", "topics": ["sysmodule"], "emoji": "🛠️", "style": "fill:#2f6f73,stroke:#1f4d50,color:#fff"},
-    {"id": "apps", "title": "Приложения", "topics": [], "emoji": "🎬", "style": "fill:#7a8b3b,stroke:#56622a,color:#fff"},
-    {"id": "ports", "title": "Порты игр", "topics": [], "emoji": "🎮", "style": "fill:#d9a441,stroke:#a87a25,color:#222"},
-    {"id": "tools", "title": "Утилиты и сообщество", "topics": [], "emoji": "🤝", "style": "fill:#b07a45,stroke:#7d5530,color:#fff"},
-    {"id": "research", "title": "Исследования", "topics": ["reverse-engineering"], "emoji": "🔬", "style": "fill:#5f6b73,stroke:#424b51,color:#fff"}
+    {"id": "cfw", "title": "CFW и загрузчик", "topics": ["atmosphere", "custom-firmware"], "emoji": "", "style": "fill:#c55a2b,stroke:#8f3d1b,color:#fff"},
+    {"id": "clk", "title": "Частоты и производительность", "topics": ["overclocking"], "emoji": "", "style": "fill:#a63d2f,stroke:#752a20,color:#fff"},
+    {"id": "overlays", "title": "Оверлеи и библиотека", "topics": ["tesla-overlay"], "emoji": "", "style": "fill:#3e6b48,stroke:#2a4a31,color:#fff"},
+    {"id": "sysmodules", "title": "Системные модули", "topics": ["sysmodule"], "emoji": "", "style": "fill:#2f6f73,stroke:#1f4d50,color:#fff"},
+    {"id": "apps", "title": "Приложения", "topics": [], "emoji": "", "style": "fill:#7a8b3b,stroke:#56622a,color:#fff"},
+    {"id": "ports", "title": "Порты игр", "topics": [], "emoji": "", "style": "fill:#d9a441,stroke:#a87a25,color:#222"},
+    {"id": "tools", "title": "Утилиты и сообщество", "topics": [], "emoji": "", "style": "fill:#b07a45,stroke:#7d5530,color:#fff"},
+    {"id": "research", "title": "Исследования", "topics": ["reverse-engineering"], "emoji": "", "style": "fill:#5f6b73,stroke:#424b51,color:#fff"}
   ],
   "repos": [
     {"name": "Ryzhenka", "title": "Ryazhenka", "group": "cfw",
