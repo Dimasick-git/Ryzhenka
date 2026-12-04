@@ -1,0 +1,223 @@
+# Author: Dimasick-git
+#
+# Ночная сборка оверлеев экосистемы. Каждую ночь собирает main публичных оверлеев в контейнере devkitPro,
+# складывает их файлы в один архив для SD-карты и обновляет предрелиз `nightly` этого репозитория.
+#
+# Сборки НЕ проверены на консоли. Поэтому это предрелиз, и он не становится latest:
+#   - Ryazhenka Updater и ссылки releases/latest его не видят;
+#   - сайт показывает только стабильные релизы;
+#   - счётчик скачиваний (scripts/update_downloads.py) тег nightly пропускает.
+# Токен не нужен: чужие репозитории публичные, публикация идёт в этот же репозиторий через GITHUB_TOKEN.
+name: nightly-overlays
+
+on:
+  schedule:
+    - cron: '40 1 * * *'   # 04:40 по Москве
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nightly-overlays
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: ${{ matrix.repo }}
+    runs-on: ubuntu-latest
+    container:
+      image: ${{ matrix.image }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - repo: Ryazhahand-Overlay
+            image: devkitpro/devkita64:20251231
+            build: |
+              dkp-pacman -Sy --noconfirm || true
+              dkp-pacman -S --needed --noconfirm switch-curl switch-zlib switch-libpng switch-mbedtls \
+                switch-bzip2 switch-libjpeg-turbo switch-pkg-config switch-glm switch-libjson-c \
+                || echo "::warning::pacman не дотянул пакеты, беру то, что есть в образе"
+              make -j"$(nproc)"
+              bash scripts/package_sdout.sh out "$RUNNER_TEMP/sdout.zip"
+              unzip -q -o "$RUNNER_TEMP/sdout.zip" -d "$SD"
+          - repo: Ryazha-Status-Monitor
+            image: devkitpro/devkita64:latest
+            build: |
+              make -j"$(nproc)"
+              make dist
+              unzip -q -o Ryazha-Status-Monitor.zip -d "$SD"
+          - repo: FPSLocker
+            image: devkitpro/devkita64:latest
+            build: |
+              libnx_hos23
+              make -j"$(nproc)"
+              put FPSLocker.ovl switch/.overlays/FPSLocker.ovl
+          - repo: Fizeau
+            image: devkitpro/devkita64:latest
+            build: |
+              libnx_412
+              make -C common -j"$(nproc)"
+              make dist -j"$(nproc)"
+              unzip -q -o out/Fizeau.zip -d "$SD"
+          - repo: EdiZon
+            image: devkitpro/devkita64:latest
+            build: |
+              libnx_hos23
+              make -j"$(nproc)"
+              put out/ovlEdiZon.ovl switch/.overlays/ovlEdiZon.ovl
+          - repo: ovlSysmodules
+            image: devkitpro/devkita64:latest
+            build: |
+              libnx_412
+              make -j"$(nproc)"
+              put ovlSysmodules.ovl switch/.overlays/ovlSysmodules.ovl
+              put lang/ru.json config/ryazhahand/ovlSysmodules/lang/ru.json
+          - repo: ReverseNX-RT
+            image: devkitpro/devkita64:latest
+            build: |
+              libnx_hos23
+              make -j"$(nproc)"
+              put Overlay/ReverseNX-RT-ovl.ovl switch/.overlays/ReverseNX-RT-ovl.ovl
+              mkdir -p "$SD/config/ReverseNX-RT/lang"
+              cp lang/*.json "$SD/config/ReverseNX-RT/lang/"
+          - repo: RyazhaTune
+            image: devkitpro/devkita64:latest
+            build: |
+              make prepare-overlay-lib
+              make clean
+              make -j"$(nproc)"
+              put RyazhTune/RyazhTune.nsp atmosphere/contents/420000000000000E/exefs.nsp
+              put RyazhTune/toolbox.json atmosphere/contents/420000000000000E/toolbox.json
+              mkdir -p "$SD/atmosphere/contents/420000000000000E/flags"
+              : > "$SD/atmosphere/contents/420000000000000E/flags/boot2.flag"
+              if [ -d overlay/lang ]; then mkdir -p "$SD/config/RyazhaTune" && cp -r overlay/lang "$SD/config/RyazhaTune/"; fi
+              put overlay/RyazhTune-Overlay.ovl switch/.overlays/RyazhTune-Overlay.ovl
+    steps:
+      - name: Checkout ${{ matrix.repo }}
+        uses: actions/checkout@v7
+        with:
+          repository: Dimasick-git/${{ matrix.repo }}
+          path: src
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Tools
+        shell: bash
+        run: |
+          git config --global --add safe.directory '*'
+          (apt-get update -qq && apt-get install -y -qq p7zip-full zip unzip >/dev/null) \
+            || echo "::warning::apt не поставил p7zip/zip"
+
+      - name: Build
+        shell: bash
+        env:
+          BUILD: ${{ matrix.build }}
+          REPO: ${{ matrix.repo }}
+        run: |
+          set -euo pipefail
+          export DEVKITPRO="${DEVKITPRO:-/opt/devkitpro}"
+          export SD="$GITHUB_WORKSPACE/out/sd"
+          mkdir -p "$SD"
+          cat > "$RUNNER_TEMP/helpers.sh" <<'HELPERS'
+          libnx_412() {
+            git clone -q --depth 1 --branch v4.12.0 https://github.com/switchbrew/libnx.git "$RUNNER_TEMP/libnx"
+            test "$(git -C "$RUNNER_TEMP/libnx" rev-parse HEAD)" = "7644c9b26099aa2d2145bc72a21ee24190e92085"
+            make -C "$RUNNER_TEMP/libnx" -j"$(nproc)" && make -C "$RUNNER_TEMP/libnx" install
+          }
+          libnx_hos23() {
+            git clone -q https://github.com/switchbrew/libnx.git "$RUNNER_TEMP/libnx"
+            git -C "$RUNNER_TEMP/libnx" checkout -q --detach feebd026ca0f5dcc2119f46ad8e0d16ad3dd4973
+            make -C "$RUNNER_TEMP/libnx" -j"$(nproc)" && make -C "$RUNNER_TEMP/libnx" install
+          }
+          put() { mkdir -p "$SD/$(dirname "$2")" && cp "$1" "$SD/$2"; }
+          HELPERS
+          { echo 'set -euo pipefail'; cat "$RUNNER_TEMP/helpers.sh"; printf '%s\n' "$BUILD"; } > "$RUNNER_TEMP/build.sh"
+          cd src
+          bash "$RUNNER_TEMP/build.sh"
+          test -n "$(find "$SD" -type f | head -1)" || { echo "::error::$REPO: в архив ничего не попало"; exit 1; }
+          VER=$(grep -m1 -E '^[[:space:]]*(export[[:space:]]+)?(APP_VERSION|VERSION)[[:space:]]*:?=' Makefile 2>/dev/null \
+                | sed -E 's/^[^=]*=[[:space:]]*//; s/[[:space:]]+$//' || true)
+          printf '%s\t%s\t%s\n' "$REPO" "$(git rev-parse HEAD)" "${VER:-—}" > "$GITHUB_WORKSPACE/out/meta.tsv"
+          find "$SD" -type f | sed "s|^$SD/||" | sort
+
+      - name: Upload
+        uses: actions/upload-artifact@v7
+        with:
+          name: part-${{ matrix.repo }}
+          path: out/
+          retention-days: 3
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Download parts
+        uses: actions/download-artifact@v8
+        with:
+          pattern: part-*
+          path: parts
+
+      - name: Pack
+        shell: bash
+        run: |
+          set -euo pipefail
+          ls parts >/dev/null 2>&1 || { echo "::error::ни один оверлей не собрался — предрелиз не трогаю"; exit 1; }
+          mkdir -p sd
+          for d in parts/part-*; do cp -a "$d/sd/." sd/; done
+          # Настройки пользователя не перезаписываем: ini из config/ в архив не кладём.
+          find sd -path '*/config/*' -name '*.ini' -print -delete
+          (cd sd && zip -qr -X ../Ryazhenka-overlays-nightly.zip .)
+          sha256sum Ryazhenka-overlays-nightly.zip > SHA256SUMS.txt
+          unzip -l Ryazhenka-overlays-nightly.zip | tail -n +4 | head -n -2
+
+      - name: Notes
+        shell: bash
+        env:
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          {
+            echo '> [!CAUTION]'
+            echo '> Ночная сборка: оверлеи собраны автоматически из `main` своих репозиториев и на консоли не проверялись.'
+            echo '> Для обычной установки используйте [последний релиз](https://github.com/Dimasick-git/Ryzhenka/releases/latest).'
+            echo
+            echo "Собрано: $(date -u '+%F %H:%M') UTC · [журнал сборки]($RUN)"
+            echo
+            echo '| Проект | Коммит | Версия | Сборка |'
+            echo '|---|---|---|---|'
+            for r in Ryazhahand-Overlay Ryazha-Status-Monitor FPSLocker Fizeau EdiZon ovlSysmodules ReverseNX-RT RyazhaTune; do
+              m="parts/part-$r/meta.tsv"
+              if [ -f "$m" ]; then
+                IFS=$'\t' read -r _ sha ver < "$m"
+                echo "| [$r](https://github.com/Dimasick-git/$r) | [\`${sha:0:7}\`](https://github.com/Dimasick-git/$r/commit/$sha) | $ver | собрано |"
+              else
+                echo "| [$r](https://github.com/Dimasick-git/$r) | — | — | не собрано, в архиве нет |"
+              fi
+            done
+            echo
+            echo '**Установка:** распакуйте `Ryazhenka-overlays-nightly.zip` в корень SD-карты поверх файлов и перезагрузите консоль.'
+            echo 'Файлы настроек (`*.ini`) архив не содержит.'
+            echo
+            echo '**Откат:** верните файлы из последнего релиза Ryazhenka или из релизов самих проектов. Контрольная сумма — в `SHA256SUMS.txt`.'
+          } > notes.md
+          cat notes.md
+
+      - name: Publish prerelease
+        shell: bash
+        run: |
+          set -euo pipefail
+          TITLE="Ночная сборка оверлеев — $(date -u +%F)"
+          if gh release view nightly >/dev/null 2>&1; then
+            gh release edit nightly --prerelease --latest=false --title "$TITLE" --notes-file notes.md
+          else
+            gh release create nightly --prerelease --latest=false --target "$GITHUB_SHA" --title "$TITLE" --notes-file notes.md
+          fi
+          gh release upload nightly Ryazhenka-overlays-nightly.zip SHA256SUMS.txt --clobber
+          gh release view nightly --json isPrerelease,tagName,assets --jq '"prerelease=\(.isPrerelease) tag=\(.tagName) assets=\([.assets[].name] | join(", "))"'

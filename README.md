@@ -51,6 +51,11 @@ Ryazhenka — готовая сборка CFW для Nintendo Switch и связ
 
 Подробная процедура, требования к карте и варианты первого запуска описаны в [руководстве по установке](docs/INSTALL.md). Вопросы совместимости и устранения неполадок собраны в [FAQ](docs/FAQ.md).
 
+> [!NOTE]
+> Свежие сборки оверлеев собираются каждую ночь из `main` их репозиториев и выкладываются в предрелиз
+> [`nightly`](https://github.com/Dimasick-git/Ryzhenka/releases/tag/nightly). На консоли они не проверяются;
+> для обычной установки используйте последний релиз.
+
 ## Экосистема
 
 Публичные проекты сгруппированы по назначению. Таблица, карта состава и граф зависимостей генерируются из [`scripts/ecosystem.json`](scripts/ecosystem.json); данные о версиях и последнем обновлении берутся из GitHub.
@@ -110,62 +115,62 @@ mindmap
 
 | Проект | Что это | Версия |
 |---|---|:-:|
-| [**Ryazhenka**](https://github.com/Dimasick-git/Ryzhenka) | Основная сборка CFW, сайт и релизы; здесь же реестр и карта всей экосистемы | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/Ryzhenka?include_prereleases&style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/Ryzhenka/releases) |
-| [**Atmosphere-RYZ**](https://github.com/Dimasick-git/Atmosphere-RYZ) | Atmosphère в версии Ряженки: свой сплэш, строка версии и настройки сборки | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/Atmosphere-RYZ?include_prereleases&style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/Atmosphere-RYZ/releases) |
-| [**hekate**](https://github.com/Dimasick-git/Hekate) | Форк загрузчика hekate: автоснятие ключей и exosphere с карты | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/Hekate?include_prereleases&style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/Hekate/releases) |
+| [**Ryazhenka**](https://github.com/Dimasick-git/Ryzhenka) | Основная сборка CFW, сайт и релизы; здесь же реестр и карта всей экосистемы | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/Ryzhenka?style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/Ryzhenka/releases) |
+| [**Atmosphere-RYZ**](https://github.com/Dimasick-git/Atmosphere-RYZ) | Atmosphère в версии Ряженки: свой сплэш, строка версии и настройки сборки | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/Atmosphere-RYZ?style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/Atmosphere-RYZ/releases) |
+| [**hekate**](https://github.com/Dimasick-git/Hekate) | Форк загрузчика hekate: автоснятие ключей и exosphere с карты | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/Hekate?style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/Hekate/releases) |
 
 ### Частоты и производительность
 
 | Проект | Что это | Версия |
 |---|---|:-:|
-| [**Ryazha-clk**](https://github.com/Dimasick-git/Sys-clk) | Разгон и андервольт ЦПУ, ГПУ и ОЗУ (Марико и Эриста): релизы, руководство и заметки к выпускам | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/Sys-clk?include_prereleases&style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/Sys-clk/releases) |
+| [**Ryazha-clk**](https://github.com/Dimasick-git/Sys-clk) | Разгон и андервольт ЦПУ, ГПУ и ОЗУ (Марико и Эриста): релизы, руководство и заметки к выпускам | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/Sys-clk?style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/Sys-clk/releases) |
 
 ### Оверлеи и библиотека
 
 | Проект | Что это | Версия |
 |---|---|:-:|
-| [**Ryzhand Overlay**](https://github.com/Dimasick-git/Ryazhahand-Overlay) | Меню Ryzhand: запуск оверлеев, пакеты, темы и настройки, размытие на видеочипе (deko3d) | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/Ryazhahand-Overlay?include_prereleases&style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/Ryazhahand-Overlay/releases) |
+| [**Ryzhand Overlay**](https://github.com/Dimasick-git/Ryazhahand-Overlay) | Меню Ryzhand: запуск оверлеев, пакеты, темы и настройки, размытие на видеочипе (deko3d) | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/Ryazhahand-Overlay?style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/Ryazhahand-Overlay/releases) |
 | [**libryazhahand-deko**](https://github.com/Dimasick-git/libryazhahand-deko) | Библиотека оверлеев: libtesla, libryazha и libglass — живое стекло под меню (deko3d) | [![обновлён](https://img.shields.io/github/last-commit/Dimasick-git/libryazhahand-deko?style=flat-square&label=&color=3e6b48)](https://github.com/Dimasick-git/libryazhahand-deko/commits) |
 | [**nx-ovlloader**](https://github.com/Dimasick-git/nx-ovlloader) | Загрузчик оверлеев: стартует с консолью и по комбо поднимает меню Ryzhand | [![обновлён](https://img.shields.io/github/last-commit/Dimasick-git/nx-ovlloader?style=flat-square&label=&color=3e6b48)](https://github.com/Dimasick-git/nx-ovlloader/commits) |
-| [**Ryazha Status Monitor**](https://github.com/Dimasick-git/Ryazha-Status-Monitor) | Частоты, нагрузка, температуры и FPS: полный режим, Mini, Micro и график FPS | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/Ryazha-Status-Monitor?include_prereleases&style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/Ryazha-Status-Monitor/releases) |
-| [**FPSLocker**](https://github.com/Dimasick-git/FPSLocker) | Ограничение FPS и патчи частоты кадров в играх (плагин SaltyNX) | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/FPSLocker?include_prereleases&style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/FPSLocker/releases) |
-| [**Fizeau**](https://github.com/Dimasick-git/Fizeau) | Цветокоррекция экрана: модуль и оверлей настроек | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/Fizeau?include_prereleases&style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/Fizeau/releases) |
-| [**EdiZon**](https://github.com/Dimasick-git/EdiZon) | Читы Atmosphère, температуры, частоты и сеть | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/EdiZon?include_prereleases&style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/EdiZon/releases) |
-| [**ovlSysmodules**](https://github.com/Dimasick-git/ovlSysmodules) | Список установленных модулей: включить, выключить, запустить | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/ovlSysmodules?include_prereleases&style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/ovlSysmodules/releases) |
-| [**ReverseNX-RT**](https://github.com/Dimasick-git/ReverseNX-RT) | Режим портатив/док и разрешение игры на лету (через SaltyNX) | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/ReverseNX-RT?include_prereleases&style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/ReverseNX-RT/releases) |
-| [**RyazhTune**](https://github.com/Dimasick-git/RyazhaTune) | Фоновая музыка в играх и меню: модуль sys-tune и оверлей управления | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/RyazhaTune?include_prereleases&style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/RyazhaTune/releases) |
+| [**Ryazha Status Monitor**](https://github.com/Dimasick-git/Ryazha-Status-Monitor) | Частоты, нагрузка, температуры и FPS: полный режим, Mini, Micro и график FPS | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/Ryazha-Status-Monitor?style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/Ryazha-Status-Monitor/releases) |
+| [**FPSLocker**](https://github.com/Dimasick-git/FPSLocker) | Ограничение FPS и патчи частоты кадров в играх (плагин SaltyNX) | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/FPSLocker?style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/FPSLocker/releases) |
+| [**Fizeau**](https://github.com/Dimasick-git/Fizeau) | Цветокоррекция экрана: модуль и оверлей настроек | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/Fizeau?style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/Fizeau/releases) |
+| [**EdiZon**](https://github.com/Dimasick-git/EdiZon) | Читы Atmosphère, температуры, частоты и сеть | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/EdiZon?style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/EdiZon/releases) |
+| [**ovlSysmodules**](https://github.com/Dimasick-git/ovlSysmodules) | Список установленных модулей: включить, выключить, запустить | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/ovlSysmodules?style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/ovlSysmodules/releases) |
+| [**ReverseNX-RT**](https://github.com/Dimasick-git/ReverseNX-RT) | Режим портатив/док и разрешение игры на лету (через SaltyNX) | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/ReverseNX-RT?style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/ReverseNX-RT/releases) |
+| [**RyazhTune**](https://github.com/Dimasick-git/RyazhaTune) | Фоновая музыка в играх и меню: модуль sys-tune и оверлей управления | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/RyazhaTune?style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/RyazhaTune/releases) |
 
 ### Системные модули
 
 | Проект | Что это | Версия |
 |---|---|:-:|
-| [**Mission Control**](https://github.com/Dimasick-git/Mission-Control) | Bluetooth-контроллеры других консолей; сон в режиме полёта | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/Mission-Control?include_prereleases&style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/Mission-Control/releases) |
+| [**Mission Control**](https://github.com/Dimasick-git/Mission-Control) | Bluetooth-контроллеры других консолей; сон в режиме полёта | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/Mission-Control?style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/Mission-Control/releases) |
 | [**Switch Lite Rumble**](https://github.com/Dimasick-git/Switch-lite-Rumble) | Вибрация игр на Switch Lite: HD Rumble тоном 225 Гц через динамики консоли | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/Switch-lite-Rumble?include_prereleases&style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/Switch-lite-Rumble/releases) |
 
 ### Приложения
 
 | Проект | Что это | Версия |
 |---|---|:-:|
-| [**SwitchWave**](https://github.com/Dimasick-git/SwitchWave) | Аппаратный медиаплеер на mpv и FFmpeg с русской локализацией | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/SwitchWave?include_prereleases&style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/SwitchWave/releases) |
-| [**PPSSPP**](https://github.com/Dimasick-git/PPSSPP) | Эмулятор PSP, пересобранный под свежие версии HOS | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/PPSSPP?include_prereleases&style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/PPSSPP/releases) |
-| [**Minecraft Shader Studio**](https://github.com/Dimasick-git/Minecraft-Shader-Studio-for-Switch) | Сборка и проверка шейдеров Minecraft (Vulkan material.bin) для Switch | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/Minecraft-Shader-Studio-for-Switch?include_prereleases&style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/Minecraft-Shader-Studio-for-Switch/releases) |
+| [**SwitchWave**](https://github.com/Dimasick-git/SwitchWave) | Аппаратный медиаплеер на mpv и FFmpeg с русской локализацией | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/SwitchWave?style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/SwitchWave/releases) |
+| [**PPSSPP**](https://github.com/Dimasick-git/PPSSPP) | Эмулятор PSP, пересобранный под свежие версии HOS | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/PPSSPP?style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/PPSSPP/releases) |
+| [**Minecraft Shader Studio**](https://github.com/Dimasick-git/Minecraft-Shader-Studio-for-Switch) | Сборка и проверка шейдеров Minecraft (Vulkan material.bin) для Switch | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/Minecraft-Shader-Studio-for-Switch?style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/Minecraft-Shader-Studio-for-Switch/releases) |
 
 ### Порты игр
 
 | Проект | Что это | Версия |
 |---|---|:-:|
-| [**ULTRAKILL NX**](https://github.com/Dimasick-git/ULTRAKILL-NX) | Неофициальный порт ULTRAKILL: гироскоп, FSR1, звук и видео | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/ULTRAKILL-NX?include_prereleases&style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/ULTRAKILL-NX/releases) |
-| [**Lucid Blocks NX**](https://github.com/Dimasick-git/LUCID-BLOCKS-NX) | Неофициальный порт Lucid Blocks (Godot) | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/LUCID-BLOCKS-NX?include_prereleases&style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/LUCID-BLOCKS-NX/releases) |
-| [**Vintage Story Android**](https://github.com/Dimasick-git/Vintage-Story-Android) | Неофициальный порт Vintage Story на Android ARM64 | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/Vintage-Story-Android?include_prereleases&style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/Vintage-Story-Android/releases) |
+| [**ULTRAKILL NX**](https://github.com/Dimasick-git/ULTRAKILL-NX) | Неофициальный порт ULTRAKILL: гироскоп, FSR1, звук и видео | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/ULTRAKILL-NX?style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/ULTRAKILL-NX/releases) |
+| [**Lucid Blocks NX**](https://github.com/Dimasick-git/LUCID-BLOCKS-NX) | Неофициальный порт Lucid Blocks (Godot) | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/LUCID-BLOCKS-NX?style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/LUCID-BLOCKS-NX/releases) |
+| [**Vintage Story Android**](https://github.com/Dimasick-git/Vintage-Story-Android) | Неофициальный порт Vintage Story на Android ARM64 | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/Vintage-Story-Android?style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/Vintage-Story-Android/releases) |
 
 ### Утилиты и сообщество
 
 | Проект | Что это | Версия |
 |---|---|:-:|
-| [**Ryazhenka Updater**](https://github.com/Dimasick-git/AIO-Switch-Updater) | Обновление пакета Ряженки прямо на консоли (русский AIO Switch Updater) | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/AIO-Switch-Updater?include_prereleases&style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/AIO-Switch-Updater/releases) |
-| [**Ryazhenkabestcfw Tuner**](https://github.com/Dimasick-git/Ryazhenkabestcfw-Tuner) | Пакет настроек и обслуживания для Atmosphère и меню Ryzhand | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/Ryazhenkabestcfw-Tuner?include_prereleases&style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/Ryazhenkabestcfw-Tuner/releases) |
-| [**Ryazhenka-resore**](https://github.com/Dimasick-git/Ryazhenka-resore) | Зеркало ресурсов Ultra-NX/Ultra-Resources для тюнера, синк каждые 6 ч | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/Ryazhenka-resore?include_prereleases&style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/Ryazhenka-resore/releases) |
-| [**RyazhaAI**](https://github.com/Dimasick-git/RyazhaAI) | Ассистент по CFW и homebrew на 12+ AI API | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/RyazhaAI?include_prereleases&style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/RyazhaAI/releases) |
+| [**Ryazhenka Updater**](https://github.com/Dimasick-git/AIO-Switch-Updater) | Обновление пакета Ряженки прямо на консоли (русский AIO Switch Updater) | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/AIO-Switch-Updater?style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/AIO-Switch-Updater/releases) |
+| [**Ryazhenkabestcfw Tuner**](https://github.com/Dimasick-git/Ryazhenkabestcfw-Tuner) | Пакет настроек и обслуживания для Atmosphère и меню Ryzhand | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/Ryazhenkabestcfw-Tuner?style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/Ryazhenkabestcfw-Tuner/releases) |
+| [**Ryazhenka-resore**](https://github.com/Dimasick-git/Ryazhenka-resore) | Зеркало ресурсов Ultra-NX/Ultra-Resources для тюнера, синк каждые 6 ч | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/Ryazhenka-resore?style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/Ryazhenka-resore/releases) |
+| [**RyazhaAI**](https://github.com/Dimasick-git/RyazhaAI) | Ассистент по CFW и homebrew на 12+ AI API | [![релиз](https://img.shields.io/github/v/release/Dimasick-git/RyazhaAI?style=flat-square&label=&color=c55a2b)](https://github.com/Dimasick-git/RyazhaAI/releases) |
 | [**Ryazhenka Bot**](https://github.com/Dimasick-git/Ryazhenka_Bot) | Telegram-бот сообщества: поиск гайдов, автосинк YouTube и GitHub | [![обновлён](https://img.shields.io/github/last-commit/Dimasick-git/Ryazhenka_Bot?style=flat-square&label=&color=3e6b48)](https://github.com/Dimasick-git/Ryazhenka_Bot/commits) |
 | [**Ryazha-cheker**](https://github.com/Dimasick-git/Ryazha-cheker) | Монитор репозиториев: коммиты, релизы, PR и прогоны — в Telegram | [![обновлён](https://img.shields.io/github/last-commit/Dimasick-git/Ryazha-cheker?style=flat-square&label=&color=3e6b48)](https://github.com/Dimasick-git/Ryazha-cheker/commits) |
 

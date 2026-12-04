@@ -90,6 +90,15 @@ class Table(unittest.TestCase):
         self.assertIn("[**Ovl**](https://github.com/Dimasick-git/Ovl)", ovl)
 
 
+class NightlyBadge(unittest.TestCase):
+    def test_prerelease_badge_only_where_flagged(self):
+        table = eco.render_table(eco.load_registry(REAL))
+        hub = [line for line in table.splitlines() if "[**Ryazhenka**]" in line][0]
+        rumble = [line for line in table.splitlines() if "[**Switch Lite Rumble**]" in line][0]
+        self.assertNotIn("include_prereleases", hub)  # ночной предрелиз хаба не должен стать «версией»
+        self.assertIn("include_prereleases", rumble)  # у Rumble есть только предрелизы
+
+
 class Graph(unittest.TestCase):
     def test_graph_edges_from_dependency_to_user(self):
         g = eco.render_graph(FIX)

@@ -12,6 +12,7 @@ if not OWNER:
     OWNER = repo_env.split("/")[0] if "/" in repo_env else "Dimasick-git"
 
 HEADERS = {"User-Agent": "update-downloads-script/2.0"}
+NIGHTLY_TAG = "nightly"  # предрелиз nightly-overlays.yml: в общий счётчик не входит
 MAX_RETRIES = 4
 
 
@@ -114,6 +115,8 @@ def sum_downloads(token: str = None, repo_list: list = None) -> tuple:
                 token=token,
             )
             for rel in releases:
+                if rel.get("tag_name") == NIGHTLY_TAG:
+                    continue  # ночную сборку перезаливают каждую ночь — её счётчики обнуляются
                 for asset in rel.get("assets", []):
                     total += asset.get("download_count", 0)
         except urllib.error.HTTPError as e:

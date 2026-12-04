@@ -133,8 +133,10 @@ def _badge(label, message, color, logo, link):
 def _version(r):
     url = _url(r["name"])
     if r["releases"]:
+        # Предрелизы — только тем, у кого других релизов нет (Rumble): у хаба есть ночной предрелиз nightly.
+        pre = "include_prereleases&" if r.get("prerelease_badge") else ""
         src = (f"https://img.shields.io/github/v/release/Dimasick-git/{r['name']}"
-               f"?include_prereleases&style=flat-square&label=&color={RUST}")
+               f"?{pre}style=flat-square&label=&color={RUST}")
         return f"[![релиз]({src})]({url}/releases)"
     src = f"https://img.shields.io/github/last-commit/Dimasick-git/{r['name']}?style=flat-square&label=&color={FOREST}"
     return f"[![обновлён]({src})]({url}/commits)"

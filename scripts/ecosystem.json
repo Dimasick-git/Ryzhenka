@@ -49,7 +49,7 @@
     {"name": "Mission-Control", "title": "Mission Control", "group": "sysmodules",
      "about": "Bluetooth-контроллеры других консолей; сон в режиме полёта", "private": false, "releases": true, "depends": [], "topics": ["bluetooth"]},
     {"name": "Switch-lite-Rumble", "title": "Switch Lite Rumble", "group": "sysmodules",
-     "about": "Вибрация игр на Switch Lite: HD Rumble тоном 225 Гц через динамики консоли", "private": false, "releases": true, "depends": ["Atmosphere-RYZ", "Ryazhahand-Overlay", "RyazhaTune"], "topics": ["switch-lite", "rumble"]},
+     "about": "Вибрация игр на Switch Lite: HD Rumble тоном 225 Гц через динамики консоли", "private": false, "releases": true, "prerelease_badge": true, "depends": ["Atmosphere-RYZ", "Ryazhahand-Overlay", "RyazhaTune"], "topics": ["switch-lite", "rumble"]},
     {"name": "SwitchWave", "title": "SwitchWave", "group": "apps",
      "about": "Аппаратный медиаплеер на mpv и FFmpeg с русской локализацией", "private": false, "releases": true, "depends": [], "topics": ["media-player"]},
     {"name": "PPSSPP", "title": "PPSSPP", "group": "apps",
