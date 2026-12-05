@@ -140,8 +140,15 @@ jobs:
           # Без NIGHTLY_*: make подхватывает окружение (так $(BUILD) со скриптом сломал nxExt RyazhTune).
           env -u NIGHTLY_SCRIPT -u NIGHTLY_REPO bash "$RUNNER_TEMP/build.sh"
           test -n "$(find "$SD" -type f | head -1)" || { echo "::error::$REPO: в архив ничего не попало"; exit 1; }
-          VER=$(grep -m1 -E '^[[:space:]]*(export[[:space:]]+)?(APP_VERSION|VERSION)[[:space:]]*:?=' Makefile 2>/dev/null \
-                | sed -E 's/^[^=]*=[[:space:]]*//; s/[[:space:]]+$//' || true)
+          # Версию вычисляет сам make: у EdiZon APP_VERSION := $(shell cat …), строкой из Makefile её не прочесть.
+          printf '.RECIPEPREFIX = >\nprint-%%:\n> @echo $($*)\n' > "$RUNNER_TEMP/print.mk"
+          VER=""
+          for v in APP_VERSION VERSION; do
+            VER=$(env -u NIGHTLY_SCRIPT -u NIGHTLY_REPO make -s --no-print-directory -f Makefile -f "$RUNNER_TEMP/print.mk" \
+                  "print-$v" 2>/dev/null | tail -n 1 | sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//' || true)
+            [ -n "$VER" ] && break
+          done
+          case "$VER" in *'$('*|*'|'*) VER="" ;; esac   # невычисленное или ломающее таблицу — не показываем
           printf '%s\t%s\t%s\n' "$REPO" "$(git rev-parse HEAD)" "${VER:-—}" > "$GITHUB_WORKSPACE/out/meta.tsv"
           find "$SD" -type f | sed "s|^$SD/||" | sort
 
