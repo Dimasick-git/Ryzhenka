@@ -39,6 +39,7 @@ jobs:
               dkp-pacman -S --needed --noconfirm switch-curl switch-zlib switch-libpng switch-mbedtls \
                 switch-bzip2 switch-libjpeg-turbo switch-pkg-config switch-glm switch-libjson-c \
                 || echo "::warning::pacman не дотянул пакеты, беру то, что есть в образе"
+              libnx_hos23   # код меню — под API libnx master (btmGetDeviceCondition с BtmDeviceCondition*)
               make -j"$(nproc)"
               bash scripts/package_sdout.sh out "$RUNNER_TEMP/sdout.zip"
               unzip -q -o "$RUNNER_TEMP/sdout.zip" -d "$SD"
@@ -113,12 +114,13 @@ jobs:
       - name: Build
         shell: bash
         env:
-          BUILD: ${{ matrix.build }}
-          REPO: ${{ matrix.repo }}
+          NIGHTLY_SCRIPT: ${{ matrix.build }}
+          NIGHTLY_REPO: ${{ matrix.repo }}
         run: |
           set -euo pipefail
           export DEVKITPRO="${DEVKITPRO:-/opt/devkitpro}"
-          export SD="$GITHUB_WORKSPACE/out/sd"
+          SD="$GITHUB_WORKSPACE/out/sd"   # не export: make видит окружение, чужие имена ему не нужны
+          REPO="$NIGHTLY_REPO"
           mkdir -p "$SD"
           cat > "$RUNNER_TEMP/helpers.sh" <<'HELPERS'
           libnx_412() {
@@ -133,9 +135,10 @@ jobs:
           }
           put() { mkdir -p "$SD/$(dirname "$2")" && cp "$1" "$SD/$2"; }
           HELPERS
-          { echo 'set -euo pipefail'; cat "$RUNNER_TEMP/helpers.sh"; printf '%s\n' "$BUILD"; } > "$RUNNER_TEMP/build.sh"
+          { echo 'set -euo pipefail'; printf 'SD=%q\n' "$SD"; cat "$RUNNER_TEMP/helpers.sh"; printf '%s\n' "$NIGHTLY_SCRIPT"; } > "$RUNNER_TEMP/build.sh"
           cd src
-          bash "$RUNNER_TEMP/build.sh"
+          # Без NIGHTLY_*: make подхватывает окружение (так $(BUILD) со скриптом сломал nxExt RyazhTune).
+          env -u NIGHTLY_SCRIPT -u NIGHTLY_REPO bash "$RUNNER_TEMP/build.sh"
           test -n "$(find "$SD" -type f | head -1)" || { echo "::error::$REPO: в архив ничего не попало"; exit 1; }
           VER=$(grep -m1 -E '^[[:space:]]*(export[[:space:]]+)?(APP_VERSION|VERSION)[[:space:]]*:?=' Makefile 2>/dev/null \
                 | sed -E 's/^[^=]*=[[:space:]]*//; s/[[:space:]]+$//' || true)
@@ -149,6 +152,7 @@ jobs:
           path: out/
           retention-days: 3
           if-no-files-found: error
+          include-hidden-files: true   # switch/.overlays — скрытая папка, без этого .ovl в артефакт не попадают
 
   publish:
     needs: build
@@ -170,7 +174,9 @@ jobs:
           set -euo pipefail
           ls parts >/dev/null 2>&1 || { echo "::error::ни один оверлей не собрался — предрелиз не трогаю"; exit 1; }
           mkdir -p sd
-          for d in parts/part-*; do cp -a "$d/sd/." sd/; done
+          for d in parts/part-*; do
+            if [ -d "$d/sd" ]; then cp -a "$d/sd/." sd/; else echo "::warning::$d: в части нет файлов для карты"; fi
+          done
           # Настройки пользователя не перезаписываем: ini из config/ в архив не кладём.
           find sd -path '*/config/*' -name '*.ini' -print -delete
           (cd sd && zip -qr -X ../Ryazhenka-overlays-nightly.zip .)
@@ -194,7 +200,7 @@ jobs:
             echo '|---|---|---|---|'
             for r in Ryazhahand-Overlay Ryazha-Status-Monitor FPSLocker Fizeau EdiZon ovlSysmodules ReverseNX-RT RyazhaTune; do
               m="parts/part-$r/meta.tsv"
-              if [ -f "$m" ]; then
+              if [ -f "$m" ] && [ -d "parts/part-$r/sd" ]; then
                 IFS=$'\t' read -r _ sha ver < "$m"
                 echo "| [$r](https://github.com/Dimasick-git/$r) | [\`${sha:0:7}\`](https://github.com/Dimasick-git/$r/commit/$sha) | $ver | собрано |"
               else
