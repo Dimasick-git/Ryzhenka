@@ -255,7 +255,7 @@ flowchart LR
 
 | Показатель | Значение |
 |---|---:|
-| Скачивания релизов проектов экосистемы | <!--TOTAL_DOWNLOADS-->**28024**<!--/TOTAL_DOWNLOADS--> |
+| Скачивания релизов проектов экосистемы | <!--TOTAL_DOWNLOADS-->**28068**<!--/TOTAL_DOWNLOADS--> |
 | Публичные проекты в реестре | **<!--ECOSYSTEM-PROJECTS-->30<!--/ECOSYSTEM-PROJECTS-->** |
 | Репозитории в счётчике загрузок | **<!--ECOSYSTEM-COUNT-->23<!--/ECOSYSTEM-COUNT-->** |
 | Частота обновления счётчика | Каждые 6 часов через GitHub Actions |
