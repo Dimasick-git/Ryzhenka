@@ -31,7 +31,7 @@
 [Полная сборка Ryazhenkabestcfw.zip](https://github.com/Dimasick-git/Ryzhenka/releases/download/v8.1.6/Ryazhenkabestcfw.zip) уже содержит всё перечисленное. Обновляйтесь через Ryazhenka Updater 1.26 или новее: он сохранит ваши настройки и уберёт лишнее. Версию старше сначала обновите: «Инструменты» → «Обновить приложение».
 
 - **RyazhaHome 1.1.11** открывает программы homebrew, порты игр и ваш каталог прямо на главном экране. Она предлагает обновления оверлеев и программ и ставит их, пока вы играете.
-- **[Ryazhenka Updater 1.27.0](https://github.com/Dimasick-git/AIO-Switch-Updater/releases/tag/v1.27.0)** ставит сколько угодно компонентов по очереди. Загрузка продолжается после обрыва и сверяется по SHA-256.
+- **[Ryazhenka Updater 1.27.1](https://github.com/Dimasick-git/AIO-Switch-Updater/releases/tag/v1.27.1)** ставит сколько угодно компонентов по очереди. Загрузка продолжается после обрыва и сверяется по SHA-256.
 - **[Ryazha-clk 3.7.2](https://github.com/Dimasick-git/Sys-clk/releases/tag/v3.7.2)** исправляет скачки вольтажа ЦПУ, вылеты и внезапные перезагрузки.
 - **Atmosphère 1.12.3 и Hekate 6.5.6.** На Mariko включена защита кэша процессора, страница Metis обновлена под Ryazha-clk 3.7.2.
 - **[Ryzhand Overlay 2.6.2](https://github.com/Dimasick-git/Ryazhahand-Overlay/releases/tag/v2.6.2), Ryazha-Quick 2.6.2 и оверлеи** слушаются любого сочетания Joy-Con.
